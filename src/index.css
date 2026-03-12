@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  /* Deep Emerald core accent: #064e3b */
+  --color-primary-50: #ecfdf5;
+  --color-primary-100: #d1fae5;
+  --color-primary-500: #10b981;
+  --color-primary-700: #047857;
+  --color-primary-800: #065f46;
+  --color-primary-900: #064e3b;
+}
+
+@layer base {
+  :root {
+    --background: #f9fafb;
+    /* Soft off-white base */
+    --foreground: #0f172a;
+    --border: #e2e8f0;
+    --card-bg: #ffffff;
+    /* Solid white for cards to pop */
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.5);
+  }
+
+  .dark {
+    --background: #020617;
+    /* Slate 950 base for darker contrast */
+    --foreground: #f8fafc;
+    --border: #1e293b;
+    --card-bg: #0f172a;
+    /* Slate 900 for cards */
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.05);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@utility glass {
+  --glass-shadow: rgba(6, 78, 59, 0.05);
+  /* Very subtle primary-900 shadow */
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+}
+
+.dark {
+  --glass-shadow: rgba(6, 78, 59, 0.15);
+  /* Stronger primary glow in dark mode */
+}
